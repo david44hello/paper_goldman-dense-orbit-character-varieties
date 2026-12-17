@@ -1,0 +1,530 @@
+\documentclass[11pt,reqno]{amsart}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
+
+\hypersetup{
+  pdftitle={Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group},
+  pdfauthor={Dave Goel}
+}
+
+\raggedbottom
+\setlength{\emergencystretch}{2em}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+\newcommand{\stmtname}{}
+\newtheorem*{stmtplain}{\stmtname}
+\theoremstyle{remark}
+\newtheorem*{stmtremark}{\stmtname}
+\newenvironment{stmt}[1]{\renewcommand{\stmtname}{#1}\begin{stmtplain}}{\end{stmtplain}}
+\newenvironment{stmtrem}[1]{\renewcommand{\stmtname}{#1}\begin{stmtremark}}{\end{stmtremark}}
+
+\newcommand{\bibgroupname}{}
+\makeatletter
+\renewcommand{\@bibtitlestyle}{\par\medskip\noindent{\footnotesize\itshape\bibgroupname}\par\nobreak\smallskip}
+\makeatother
+
+\title[Goldman's dense orbit problem for compact connected Lie groups]{Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group}
+\author{Dave Goel}
+\subjclass[2020]{Primary 57K20, 37A15; Secondary 53D30, 22E15}
+\keywords{character varieties, mapping class groups, Dehn twists, dense orbits, surface group representations, compact Lie groups, invariant measures, unique ergodicity, symplectic volume, real algebraic sets}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+\vspace{-1.2\baselineskip}
+\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\end{center}
+\vspace{0.5\baselineskip}
+
+\begin{abstract}
+We give necessary and sufficient conditions for a mapping class group orbit to be dense in its component of the character variety of a closed oriented surface. The criterion holds for every genus at least two and every compact connected Lie group. Ordinary orbit density is equivalent to real Zariski density of the orbit. We also give a test at the representation itself using the algebra of infinitesimal twists, density in the abelian quotient and the motion of individual twists on the simple factors.
+
+Dense image alone does not suffice. We construct a dense representation of a genus-two surface group in SU(3) whose orbit lies in a proper fixed locus. On the locus of dense orbits in each component, normalized symplectic volume is the unique invariant Borel probability. Every other ergodic invariant probability is supported on a proper real algebraic subset.
+
+The results hold even for subgroups containing a positive power of each nonseparating Dehn twist. We prove a generation theorem for the tangent endomorphism algebra by taking limits along twisting sequences and separating roots on a maximal torus. This allows successive twist averages to produce a measure with a nonzero absolutely continuous part from every point satisfying the criterion. Key steps of the proof are verified in Lean.\footnotemark
+\end{abstract}
+\footnotetext{We verify selected steps in Lean 4, checked with lake comparator using nanoda 0.4.32. For abstract group actions we prove the deduction of the ergodicity of the subgroup and of both main theorems from the paper's intermediate results. We also prove the root-system and linear-algebra steps behind the maximal twist algebra, the uniform exponent for roots of unity, and the computations of the $\mathrm{SU}(3)$ example, including that, for an irrational angle ratio, the image of the even subgroup is dense in $\mathrm{SU}(3)$. The character variety, the mapping class group and the symplectic volume are outside the formalization. Lean source: \url{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v1/lean}}
+
+\section{Introduction}
+
+Goldman asks for necessary and sufficient conditions on a representation for its orbit to be dense \cite[{Problem 2.7}]{GQ}. We answer the question for compact connected targets and closed oriented surfaces of genus at least two, with density taken in the given component. Three features of the answer are as follows.
+
+\begin{itemize}
+\tightlist
+\item
+  A proper orbit closure in a component satisfies a polynomial identity that fails somewhere on the component.
+\item
+  There is a criterion at a single representation. It uses endomorphisms of first cohomology and cyclic twist orbits on the adjoint factors. For a fixed finitely generated field of matrix entries the twist tests reduce existentially (with no bound on curve complexity) to finitely many algebraic conditions.
+\item
+  There is an obstruction even when the representation has dense image. We exhibit one for the genus-two group in \(\mathrm{SU}(3)\), addressing the expectation discussed in \cite[{pp. 720--721}]{BF}.
+\end{itemize}
+
+Let \(S\) be closed, connected and oriented of genus \(g\ge2\), let \(\pi=\pi_1(S)\), and let \(G\) be a compact connected Lie group. Fix a connected component \(X\) of
+\[
+                    \mathcal X(S,G)=\operatorname{Hom}(\pi,G)/G,
+\]
+where \(G\) acts by conjugation. All mapping classes preserve orientation. Let \(\Lambda\le\operatorname{Mod}(S)\) satisfy
+\[
+    T_c^{m_c}\in\Lambda,\quad m_c\in\mathbb Z_{>0},
+      \qquad c\text{ any nonseparating simple closed curve}. \tag{1}
+\]
+Here \(T_c\) is a Dehn twist. No uniformity in the powers is imposed. Write \(\mu\) for symplectic volume on \(X\), normalized to mass one. By real Zariski density in \(X\) we mean that every real polynomial in invariant matrix coordinates vanishing on the set vanishes throughout \(X\).
+
+Use the abelian quotient \(A=G/[G,G]\), the adjoint quotient \(G/Z(G)=\prod_i J_i\) with simple adjoint factors, and the Lie algebra decomposition
+\[
+   \mathfrak g=\mathfrak z\oplus\bigoplus_i\mathfrak g_i.
+\]
+Use a positive definite invariant inner product, with orthogonal summands. Denote the projected characters of \(x=[\rho]\) by \(x_i\). For clarity we call the representation class a character even when a single matrix trace does not distinguish classes.
+
+\begin{stmt}{Theorem 1.1}
+The following three conditions are equivalent for every \(x\in X\).
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  The orbit \(\Lambda x\) is dense in \(X\).
+\item
+  The orbit \(\Lambda x\) is real Zariski dense in \(X\).
+\item
+  The following tests hold at \(x\).
+
+  \begin{itemize}
+  \tightlist
+  \item
+    Each projection to \(J_i\) has trivial centralizer in \(J_i\), and the image in \(A\) is dense.
+  \item
+    The algebra of infinitesimal twists at \(x\) is maximal, as defined below.
+  \item
+    For each \(i\) some nonseparating simple \(c\) has infinite cyclic orbit \(\{T_c^n x_i:n\in\mathbb Z\}\).
+  \end{itemize}
+\end{enumerate}
+\end{stmt}
+
+In particular the criterion is independent of \(\Lambda\). Any finite-index subgroup satisfies (1).
+
+Here is the algebra test. Under the centralizer assumption let
+\[
+ V=H^1(S,\mathfrak g_{\operatorname{Ad}\rho})
+   =(H\otimes\mathfrak z)\oplus\bigoplus_i V_i,\quad H=H^1(S,\mathbb R),\quad
+ V_i=H^1(S,(\mathfrak g_i)_{\operatorname{Ad}\rho}). \tag{2}
+\]
+This is the tangent space at \(x\). For an oriented nonseparating simple loop \(c\), let \(P_c\) be orthogonal projection onto the fixed Lie space \(\mathfrak k_c\) of \(\operatorname{Ad}\rho(c)\). Define
+\[
+ E_c u=P_c u(c),\qquad B_c:\mathfrak k_c\longrightarrow V,\qquad
+ \omega(B_c X_0,v)=\langle X_0,E_c v\rangle,\qquad N_c=B_c E_c. \tag{3}
+\]
+We use cocycles for right logarithmic derivatives. The form \(\omega\) is cup product paired with the inner product and evaluated on the fundamental class. Section 3 gives the geometric meaning of \(B_c\). Reversal and change of base path leave \(N_c\) unchanged. Regularity of \(\rho(c)\) means its fixed Lie space has dimension \(\operatorname{rank}G\). The test asks that the unital associative real algebra generated by the \(N_c\) for regular \(\rho(c)\) be
+\[
+ \mathcal A_{\max}=
+ \big(\operatorname{End}(H)\otimes 1_{\mathfrak z}\big)
+ \oplus\bigoplus_i\operatorname{End}(V_i). \tag{4}
+\]
+Omit zero blocks. In particular distinct simple ideals have separate blocks even if isomorphic.
+
+For a torus the algebra test is automatic, since products of the homological rank-one operators generate \(\operatorname{End}(H)\) as in \S{}6. Thus Theorem 1.1 reduces to dense image, in agreement for the full mapping class group with \cite[{Theorem A}]{BF}.
+
+\begin{stmt}{Theorem 1.2}
+The measure \(\mu\) is the unique \(\Lambda\)-invariant Borel probability on \(X\) giving full mass to the set of points with dense orbit. Every ergodic \(\Lambda\)-invariant probability on \(X\) different from \(\mu\) is supported in a proper real algebraic subset relative to \(X\).
+\end{stmt}
+
+An algebraic subset here is the intersection with \(X\) of a polynomial zero set. We do not claim all orbit closures themselves are algebraic. The case \(G=1\) is immediate. For positive dimensional \(G\) the proof first establishes (4) almost everywhere using the known ergodicity for the full mapping class group. It then uses the test at individual points, where almost-everywhere arguments about the ambient volume would be insufficient. A separate averaging argument on disks through such points proves sufficiency and the measure theorem.
+
+\section{Compact moduli and the regular part}
+
+\subsection{Coordinates and components}
+
+We give some details on the category in which we will work. Embed \(G\) faithfully in a unitary group, adjoining the adjoint representations and a faithful unitary realization of \(A\) as extra blocks. Use real and imaginary parts as real matrix coordinates. All closed subgroups in a compact matrix group are real algebraic. Indeed on a unitary group the algebra of real polynomials in matrix coordinates is uniformly dense in continuous real functions. To separate a coset from a closed subgroup, approximate a continuous separating function and average by right translations of that subgroup. Averaging preserves polynomiality and gives a polynomial constant on the subgroup distinguishing the given coset. Noetherianity yields finitely many equations. Applying this to graphs also gives semialgebraicity of Lie group homomorphisms between these compact matrix groups.
+
+The representation space is the compact real algebraic set of tuples
+\[
+        (a_1,b_1,\ldots,a_g,b_g)\in G^{2g},
+        \qquad \prod_{j=1}^g [a_j,b_j]=1,
+        \quad [a,b]=aba^{-1}b^{-1}.
+\]
+Invariant polynomials separate compact conjugation orbits by the same averaging argument. For finite generation on the ambient real vector space, take homogeneous positive-degree invariants generating the ideal of all positive-degree homogeneous invariants, using the Noetherian property of the polynomial ring. In a homogeneous expression for another invariant in this ideal, average the coefficients and induct on the degree. Restriction gives finite invariant coordinates on the representation space, since averaging lifts invariants of its coordinate ring. Their image realizes the topological quotient by compactness. Substitution of group words is polynomial, since inversion is conjugate transpose. In particular mapping classes act by polynomial maps with polynomial inverses on this image.
+
+We use the basic semialgebraic facts of real algebraic geometry. Projections, closures and connected components of semialgebraic sets are semialgebraic, and real dimension is preserved by semialgebraic homeomorphism. The dimension equals that of the real Zariski closure, with the dimension of the image of a real analytic semialgebraic map given by its maximum differential rank on an open parameter domain. For the latter statement, stratify the domain into constant-rank pieces and use the rank theorem. Equivalently, on a connected open box analytic semialgebraic coordinate functions are algebraic over rational functions in the parameters. The dimension of the closure is the transcendence degree of the field they generate, equal in characteristic zero to the generic Jacobian rank. These facts will only be used on finite dimensional spaces. In particular an image of analytic semialgebraic dimension less than \(\dim X\) cannot be real Zariski dense in \(X\).
+
+We recall \cite[{Appendix A, Lemmas (A.1)--(A.2) and Proposition (A.3)}]{PX} with boundary condition one. Write the universal covering group as a product of a vector group and a simply connected compact semisimple group \(K\). The product of commutators of lifts of a tuple is independent of the lifts, belongs to the finite central kernel on \(K\) and indexes the components. The vector part makes no contribution. In the \(K\) coordinates each fixed-product fiber is connected, and conjugation by the connected group preserves each component. The obstruction is unchanged by orientation-preserving mapping classes, equivalently by naturality of the bundle class evaluated on the oriented surface.
+
+In each component the lifts of any first handle pair can be specified arbitrarily. Supply the remaining required commutator in \(K\) on a second handle by \cite[{Theorem}]{Go}, and use identity elements for any remaining handles. Any extra central torus parameters are free. This argument also applies with the two handles interchanged. It is important here that \(g=2\) is allowed.
+
+\subsection{Volume and generic handle pairs}
+
+For the smooth locus calculations we use \cite[{\S{}\S{}1.2--1.8}]{G} and the compact stratification results \cite[{Theorems 1.4, 1.7 and 2.3, Lemma 2.4}]{H}. We detail the application. A component corresponds to a principal bundle admitting flat connections. On this bundle central Yang--Mills connections are flat since the central curvature is constant times the area form and its central characteristic numbers are zero. Thus holonomy identifies the moduli space in \cite{H} with the indicated component, and the strata correspond to connected pieces of stabilizer types. The total space of the principal bundle is connected because \(G\) and \(S\) are connected. There is a connected open dense top stratum of finite symplectic volume. The form is the cup pairing, equivalently the integral pairing on flat bundle valued one-forms. See also \cite[{\S{}4, Theorem 4.1}]{HP} for the symplectic structure on the strata. Since \(\mu\) is a positive smooth volume on the open dense top stratum, it has full support on \(X\). We use \cite[{Corollary (0.2)}]{PX} for ergodicity of the full mapping class group in its Lebesgue class.
+
+A pair generating a dense subgroup exists in every compact connected Lie group. To see this, take a maximal torus and a conjugate such that the Lie algebras together generate \(\mathfrak g\). In fact the conjugate of a regular Cartan vector can be chosen with nonzero projection on every real root plane. Small conjugations realize this by taking a derivative in a direction with all root components nonzero. Bracketing with the first Cartan separates the planes, by using a vector with distinct nonzero squared root values for the positive roots. Each plane is generated under the Cartan action from a nonzero vector in it. The two tori therefore generate a dense subgroup. Take one topological generator in each torus. The same argument with Haar-generic pairs works almost surely. The first element generates a maximal torus outside a null set by the torus character criterion and the Weyl integration formula. Independently, the second generates a generic conjugate torus. The failure of any of the finitely many nonvanishing conditions above is a proper analytic zero set in the conjugator.
+
+Consequently there is a representation with centralizer \(Z(G)\) in every component. The locus of this stabilizer is open, by freeness of the effective compact conjugation action there. Since the top stratum is dense \cite[{Theorem 1.4(2)}]{H} and meets this nonempty open locus, this is exactly the top stratum. Indeed any other connected piece of the same open manifold would be open and miss the dense stratum. On it the relation map into the derived group is submersive, and the quotient is a real analytic manifold. For the relation differential, the annihilator in the derived Lie algebra of the derivative of a product of commutators is the common fixed subspace there. For a single commutator \(k=[a,b]\), varying \(a,b\) by right logarithmic velocities \(U,V\) gives
+\[
+          (1-\operatorname{Ad}(aba^{-1}))U+
+          (\operatorname{Ad}a-\operatorname{Ad}k)V .
+\]
+An annihilator is fixed by \(aba^{-1}\) and by \(ka^{-1}\), hence by their quotient \(b^{-1}a^{-1}\) and then by \(a,b\). In a product, apply this successively since an annihilator fixed by the first pair is fixed by its commutator. This proves the assertion. Quotienting by conjugation gives (2). Each \(\dim V_i=(2g-2)\dim\mathfrak g_i\) by duality and Euler characteristic.
+
+Local analytic coordinates and local framed representatives can be taken semialgebraic. Take a transverse affine slice to the orbit in the smooth relation space and a small coordinate ball on the slice. The local product with the effective conjugation group follows by the inverse function theorem. Compactness and freeness exclude further identifications after shrinking. Local inverse graphs are semialgebraic by projection, with all neighborhoods chosen using small coordinate balls. We may thus use analytic semialgebraic coordinates without requiring the ambient invariant generators to be a smooth coordinate system.
+
+For fixed simple curves meeting once, choose orientations, a common base point at the intersection and standard generators with this pair as the first handle. Such a marking is possible by cutting off their one-holed torus and using the classification of surfaces \cite[{\S{}1.3.2 and \S{}1.3.3, Example 1}]{FM}. The complementary handles have zero common fixed space on the derived Lie algebra at almost every point of the top stratum. Indeed this rank condition is analytic and holds somewhere by the second-handle construction. For example the sum of squares of the differences from the identity in the sense \(\sum (1-\operatorname{Ad}a_j)^*(1-\operatorname{Ad}a_j)\), including also the \(b_j\) from the complement, has positive determinant there. Its determinant descends to the connected top stratum \cite[{Theorem 1.4(2)}]{H}. The differential calculation therefore makes the first-pair map submersive almost everywhere \textbf{before} quotienting. In the local product charts a conjugation-invariant null condition on pairs thus holds only on a null set of characters. The same applies to one generator.
+
+There are countably many such pairs. Consequently for almost every \(x\) all the nonseparating holonomies generate maximal tori, every pair meeting once generates a dense subgroup, and we may impose any further countable list of conjugation-invariant Haar-generic conditions on those pairs. We will separately use genericity in this measure sense and Zariski openness of a finite rank test.
+
+\section{Twist maps and their differentials}
+
+\subsection{Signs and duality}
+
+Use \(u(\gamma)=\dot\rho(\gamma)\rho(\gamma)^{-1}\). Thus
+\[
+  u(\gamma\delta)=u(\gamma)+\operatorname{Ad}\rho(\gamma)\,u(\delta).
+\]
+For a coboundary the value on \(c\) is in the image of \(1-\operatorname{Ad}\rho(c)\), so \(E_c\) in (3) is well defined. Base paths act by simultaneous isometries of the coefficient spaces after projection. Orientation reversal negates the evaluation after identification.
+
+Cut along \(c\). For \(t\) in the centralizer of the holonomy, change the gluing by \(t\), leaving the representation on the cut surface fixed. In a presentation with one stable letter crossing the cut, this inserts \(t\) or its inverse at the crossing in the frame at that point. This preserves the gluing relation, and multiplication of gluing parameters composes the operations in a fixed frame. In particular inserting \(\rho(c)\) with an appropriate sign realizes \(T_c\) by the annular description of a twist. See \cite[{\S{}4.6, formula (4.6) and Theorem 4.7}]{GT} for this construction for invariant-function flows.
+
+We fix the sign also for general parallel coefficients. On a collar write \(s\) for oriented transverse coordinate and \(\theta\) for positive curve coordinate, with \(ds\wedge d\theta\) positive. Use the insertion of \(\exp(tX_0)\) on a crossing in the positive \(s\) direction and its inverse for the other crossing direction. Its infinitesimal cocycle sums the transported copies of \(X_0\) with these signs. In the differential form description it is represented by \(X_0 f(s)\,ds\) in local parallel frames on the collar, using the parallel section determined by the fixed vector \(X_0\), with \(f\) supported in the interior and integral one. The coefficient is well defined since \(X_0\) is fixed around the circle. Integrating its pairing with a closed local-system-valued one-form \(v\) gives
+\[
+          \omega(B_c X_0,v)=\langle X_0,v(c)\rangle
+                               =\langle X_0,P_c v(c)\rangle. \tag{5}
+\]
+Indeed the paired period is independent of transverse position by closedness. This agrees with the signed insertion cocycle by integration along paths. Using the opposite convention for the Dehn twist replaces it by its inverse, immaterial for (1) or any cyclic average below. The operator \(N_c\) respects the blocks in (2), with central part the homological rank-one operator tensored with the identity. We have \(E_c B_c=0\) since the holonomy along the cut is unchanged.
+
+\subsection{Local torus coordinates}
+
+Take a fixed maximal torus \(T\) in \(G\) with Lie algebra \(\mathfrak t\). At a regular element the Lie centralizer is a Cartan subalgebra, even if the centralizer is disconnected. Locally write the holonomy as \(k a k^{-1}\) with \(a\in T\). This can be done analytically and semialgebraically. Indeed the map
+\[
+               G/T\times T\longrightarrow G,\qquad
+               (kT,a)\longmapsto k a k^{-1}
+\]
+has invertible differential at a regular element. In the orbit directions this is invertibility of \(1-\operatorname{Ad}a\) off \(\mathfrak t\). Use a transverse analytic semialgebraic piece in \(G\) to represent \(G/T\) near the chosen conjugator and take the inverse graph on small coordinate balls. Disconnected centralizers require a local choice among branches and cause no change in this argument.
+
+Combine these coordinates with the local lifts in \S{}2.2. Let \(F_c(y,t)\) denote twisting at \(y\) by \(k(y)t k(y)^{-1}\), \(t\in T\). This map to invariant coordinates is analytic and semialgebraic, by the fixed word presentation of the gluing operation. It is defined for the entire parameter torus for \(y\) in the chart, including when its value leaves the chart. In particular
+\[
+          T_c^{\pm n} y=F_c(y,a(y)^n) \tag{6}
+\]
+with the choice of sign fixed by the crossing convention. Where the output is in the top stratum, parameter derivatives have image the twist space \(\operatorname{im} B_c\) there. The holonomy along \(c\) is still the same in the gluing frame.
+
+We will also use the rational nature of (3). Orthogonal diagonalization gives the projector at a regular \(c\) by taking the coefficient of \(z^{l-1}\) in the adjugate of \((1+z)I-\operatorname{Ad}\rho(c)\) and dividing by the coefficient of \(z^l\) in its determinant, where \(l=\operatorname{rank}G\). Indeed multiply the resolvent by \(z\) and take the limit at zero. The denominator is nonzero precisely on the regular locus. Linear elimination in the generator cocycle relation modulo coboundaries gives rational bases for the cohomology blocks on minor charts. The signed insertion formula computes \(B_c\) by sums of adjoint transports, rational there. Thus the entries of \(N_c\) are rational in matrix coordinates on these charts. Products and linear spans of them can be tested by ordinary minors.
+
+\section{Why simple twists span generically}
+
+For \(y\) on the top stratum put
+\[
+             D_y=\sum_{c\ {\mathrm{regular}}}\operatorname{im} B_c(y), \tag{7}
+\]
+the sum taken over nonseparating simple curves with regular holonomy. We show that \(D_y=V_y\) almost everywhere. This step needs some care. Density of a discrete orbit alone would give no dimension bound on a smooth leaf containing it.
+
+\subsection{Transport of the distribution}
+
+Let \(\Omega\) be the locus of maximum dimension of (7). This is open and conull in the top stratum. The maximum is witnessed at some point by finitely many regular curves. The dimension test is analytic there, and one can extend the test across nonregular holonomies after clearing the projector denominators. In detail, use the maps on the full coefficient Lie algebra given by the signed insertion formula after applying the adjugate coefficient of \S{}3.2. This coefficient is zero at a nonregular element by diagonalization. The maps have cohomology values and are analytic on the stratum, in local frames related by conjugation. The nonvanishing of the relevant exterior power, together with regularity of the finitely many curves, holds off a proper analytic subset by connectedness of the top stratum \cite[{Theorem 1.4(2)}]{H}. On \(\Omega\) these local spanning families give an analytic subbundle \(D\). Both \(D\) and its domain are mapping-class equivariant.
+
+\begin{stmt}{Lemma 4.1}
+Suppose \(y\in\Omega\) with \(c\) regular there, and \(F_c(y,t)\in\Omega\). Then the partial differential with the torus parameter held fixed takes \(D_y\) into \(D_{F_c(y,t)}\).
+\end{stmt}
+
+\begin{proof}
+First assume that \(a(y)\) generates a dense cyclic subgroup of \(T\). Differentiate (6). The total differential on the left preserves \(D\), and the second-variable term on the right takes values in the twist space at the output. Subtraction gives the assertion at \(t=a(y)^n\). This subtraction is made before taking any limit, so no boundedness of the derivative of the power map is needed. Take a sequence of powers tending to \(t\) and use continuity of the partial differential and of \(D\) near the output. Finally, points satisfying the cyclic density assumption are dense in the open chart by \S{}2.2. Approximation of \(y\) by those points with \(t\) held fixed proves the assertion.
+\end{proof}
+
+\subsection{Maximal rank of a finite composition}
+
+\begin{stmt}{Proposition 4.2}
+For almost every point of \(X\) the simple twist spaces in (7) span the whole tangent space.
+\end{stmt}
+
+\begin{proof}
+Choose \(x\in\Omega\) with dense full mapping class orbit and every nonseparating simple holonomy regular. Such points exist by \S{}2 and ergodicity with full support, applied to a countable base of open sets. Compose any finite list of the maps \(F_c\), starting at \(x\), with independent parameters in small boxes about their identities. Include the constant map as the empty composition. At the origin all intermediate values are \(x\), so we can arrange that the required charts exist and all intermediate values lie in \(\Omega\). Lemma 4.1 and the parameter derivative assertion of \S{}3.2 show inductively that the differential of each such composition takes values in \(D\).
+
+Use local analytic semialgebraic parameter coordinates on the tori. The real Zariski closure of the image of each germ in invariant coordinates is irreducible. If a product of two polynomials vanishes, the product of their analytic pullbacks vanishes on a connected box, forcing one pullback to vanish identically. Shrinking the box has no effect on this ideal. By semialgebraicity the dimension of this closure equals the maximum rank of the germ, which is bounded by the rank of \(D\). Use of manifold rank here is justified also in a local slice before passing to invariant coordinates, since the quotient coordinate map from the slice is a semialgebraic homeomorphism onto its image.
+
+Choose a finite composition giving the maximum such dimension, and denote its closure by \(Y\). Append the twist about any nonseparating simple \(c\) with a new independent torus parameter. This is possible for \textbf{each} \(c\) since its holonomy is regular at \(x\). The new closure contains \(Y\) by setting the last parameter to the identity. It is irreducible and of no larger dimension. Hence it equals \(Y\).
+
+Let \(p\) be a polynomial vanishing on \(Y\). For \(y\) in the image of the original sufficiently small box, \(p(F_c(y,t))\) vanishes near the identity in \(T\). It is analytic on the entire connected torus, including parameters whose outputs are outside the smooth charts, by the construction in invariant coordinates. Hence it vanishes for all \(t\). In particular it vanishes at \(t=a(y)\) and \(a(y)^{-1}\). Since the discrete twist maps are polynomial, this gives
+\[
+                    T_c(Y)\subseteq Y,\qquad T_c^{-1}(Y)\subseteq Y.
+\]
+One may use the polynomial extensions on the Zariski closure of \(X\), since all relations among the coordinates are preserved there. This argument allows a different shrinking of the initial box for each \(c\).
+
+Nonseparating twists generate the group \cite[{Theorems 4.11 and 4.14}]{FM}. Thus \(Y\) contains the entire orbit of \(x\), and hence \(X\). This forces \(\operatorname{rank}D=\dim X\) and proves the proposition.
+\end{proof}
+
+\section{Recovering every symmetric form on a Cartan subalgebra}
+
+The span result does not by itself imply (4), since a single regular curve supplies one operator, irrespective of the dimension of its twist space. We now separate the individual directions.
+
+\begin{stmt}{Lemma 5.1}
+Let \(J\) be compact connected with simple Lie algebra, \(T\) a maximal torus with Lie algebra \(\mathfrak t\) and \(P\) the orthogonal projector onto \(\mathfrak t\). For \(x\in J\) let \(P_x\) project onto the fixed space of \(\operatorname{Ad}x\). For Haar-almost every \(B\in J\), the differences of the symmetric endomorphisms
+\[
+                C_B(t)=P P_{tB}|_{\mathfrak t},\qquad t\in T,\quad tB\text{ regular}, \tag{8}
+\]
+span all symmetric endomorphisms of \(\mathfrak t\).
+\end{stmt}
+
+\begin{proof}
+Use the orthogonal decomposition into \(\mathfrak t\) and the real root planes indexed by positive roots. Write \(\alpha\) for the real angular differential of the root character \(\chi_\alpha\), so \(\chi_\alpha(\exp X)=\exp(i\alpha(X))\). Choose \(Z\) with nonzero projection \(Z_\alpha\) on each plane. Fix regular \(t\in T\) and put \(B=\exp(\epsilon Z)\). For small \(\epsilon\) the fixed space of \(\operatorname{Ad}(tB)\) is the graph over \(\mathfrak t\) of an analytic linear map \(L_\epsilon\) with \(L_0=0\). This follows from the regular projector formula. Differentiating the fixed-vector identity yields
+\[
+          L'_0 X=(1-\operatorname{Ad}t)^{-1}\operatorname{Ad}(t)[Z,X],
+                               \quad X\in\mathfrak t, \tag{9}
+\]
+with inverse on the orthogonal complement of \(\mathfrak t\). The compression of orthogonal projection to a graph is \((1+L_\epsilon^*L_\epsilon)^{-1}\), by solving the normal equation for closest point. In each plane \([Z_\alpha,X]\) is a quarter-turn of \(Z_\alpha\) times \(\alpha(X)\) up to sign. Rotation by \(\chi_\alpha(t)\) minus the identity scales lengths by \(|1-\chi_\alpha(t)|\). Thus, identifying forms with symmetric operators,
+\[
+ C_{\exp(\epsilon Z)}(t)
+   =1-\epsilon^2\sum_{\alpha>0}
+        \frac{\|Z_\alpha\|^2\,\alpha\otimes\alpha}{|1-\chi_\alpha(t)|^2}
+           +O_t(\epsilon^3). \tag{10}
+\]
+
+The functions \(|1-\chi_\alpha|^{-2}\) on the regular torus are independent modulo constants. For rank at least two take a general point of the identity component of the kernel of the indicated character. No other positive root is proportional to this one in a reduced root system. Thus we can avoid the finitely many other kernels there. Approaching that point through the regular torus detects just the indicated coefficient of a putative constant combination. In rank one there is a single unbounded function.
+
+Here is the root-system argument needed even when the two root lengths differ. In the connected Dynkin diagram, a tree after edge multiplicities are suppressed, take the simple roots on any path in order, \(\beta_0,\ldots,\beta_k\). Each initial sum is a root. Indeed the coroot pairing of the preceding sum with the next simple coroot is strictly negative. All earlier terms except the immediate predecessor give zero, and the remaining term is a negative Cartan entry. The root-string property therefore allows addition of that next simple root. The entry can be \(-1,-2\) or \(-3\). Its precise size never enters, so the argument includes \(B,C,F_4,G_2\) as well as the simply laced types.
+
+The squares of the simple roots supply the diagonal forms. Induct on distance between two vertices. In the tensor square of the sum along their path, every term except
+\[
+                \beta_0\otimes\beta_k+\beta_k\otimes\beta_0
+\]
+is a diagonal form or a mixed symmetric term of shorter distance. Subtracting gives the required term. The positive root squares therefore span the full symmetric space, in particular also in rank one.
+
+If a linear functional annihilates all differences of the quadratic coefficients in (10), independence modulo constants forces it to kill every root square. Hence finitely many of these differences give a basis. Take those finitely many parameters, with one common reference value, and then take a small nonzero \(\epsilon\). The determinant of the actual differences divided column by column by \(\epsilon^2\) tends to a nonzero number. This gives a witness. For these fixed parameters the determinant is rational in the adjoint matrix of \(B\) by \S{}3.2. Clearing its denominators gives a nonzero analytic function on the connected group, and the finitely many regularity conditions also hold off null sets. This proves the lemma.
+\end{proof}
+
+\section{The tangent endomorphism algebra}
+
+\subsection{Limits along simple curves}
+
+\begin{stmt}{Proposition 6.1}
+The algebra in (4) is attained on a conull open subset of every component.
+\end{stmt}
+
+\begin{proof}
+Choose a point as in Proposition 4.2 satisfying the generic pair conditions of \S{}2.2. In particular we may apply Lemma 5.1 in the Cartan of the first member of each ordered pair meeting once, separately in every simple adjoint factor. This is a conull condition by Fubini for Haar pairs. We also impose that for such a pair the inner product between their fixed Cartan subalgebras in each simple factor is nondegenerate. This holds generically, by taking two regular elements of the same torus as a witness and using the rational projector formula. There are countably many curves and based topological pair types to test.
+
+Take two such oriented curves \(a,b\) based at their intersection and write \(A_0=\rho(a)\), \(B_0=\rho(b)\). Running \(b\) through an annular twist about \(a\) inserts a power of \(a\) at the sole crossing. Consequently \(a^n b\) represents \(T_a^{\pm n}(b)\) up to free homotopy, with sign depending on orientations. It is simple and nonseparating for every integer \(n\). For positive \(n\) the cocycle rule gives
+\[
+ n^{-1}u(a^n b)
+   =n^{-1}\sum_{j=0}^{n-1}\operatorname{Ad}(A_0)^j u(a)
+      +n^{-1}\operatorname{Ad}(A_0)^n u(b)
+   \longrightarrow E_a u. \tag{11}
+\]
+Use any fixed linear representatives for cohomology. The first term converges by orthogonal diagonalization. Convergence is in operator norm by finite dimension.
+
+Powers of \(A_0\) are dense in the full maximal torus. For \(t\) in it with \(tB_0\) regular, take \(n\to\infty\) along a sequence with \(A_0^n\to t\). Equation (5) gives
+\[
+      \omega(N_c u,v)=\langle E_c u,E_c v\rangle .
+\]
+Hence by (11), writing \(P_{A_0}=P_a\),
+\[
+      n^{-2}N_{a^n b}\ \longrightarrow\
+            B_a (P_{A_0}P_{tB_0}P_{A_0})E_a . \tag{12}
+\]
+The notation \(P_{tB_0}\) refers to the fixed-space projector in the full Lie algebra, and \(P_{A_0}P_{tB_0}P_{A_0}\) in (12) is viewed as an operator on \(\mathfrak k_a=\mathfrak t_a\). The repeated projection on the left side of the inner product disappears by self-adjointness and idempotence. The operator algebra contains each limit as a finite dimensional linear subspace of \(\operatorname{End}(V)\).
+
+The maximal torus maps onto the product of the adjoint factor tori, since the differential on Cartans is onto. Vary just one adjoint torus parameter (keeping the other adjoint torus parameters fixed at \(1\), so \(tB_0\) stays regular since \(B_0\) is regular) and subtract limits. Contributions of the other factors and of the center cancel. By (8), in any one simple block the resulting operators include \(B_a Q E_a\) for every symmetric operator \(Q\) on its Cartan, supported in this block alone. In particular by taking rank-one forms we obtain
+\[
+             v\longmapsto \omega(w,v)w,\qquad
+             w\in\operatorname{im}B_{a,i}\subset V_i, \tag{13}
+\]
+where \(B_{a,i}\) denotes restriction to the \(i\)th Cartan.
+
+\subsection{Connectivity and products}
+
+We recall why the graph on nonseparating simple curves with edges for geometric intersection one is connected for every \(g\ge2\). The disjointness complex of nonseparating curves is connected \cite[{Theorem 4.4}]{FM}. Replace each disjointness step by two intersection-one steps \cite[{Lemma 4.5}]{FM}. In detail, if cutting along the pair leaves a connected surface, join a bank of the first to one of the second by a proper arc. Cutting along this arc preserves connectedness since the two boundaries are distinct. A second disjoint arc can therefore join the remaining banks with endpoints chosen to match. If cutting along the pair disconnects, both pieces have one bank of each curve by nonseparation. Use one arc in each piece. In either case gluing gives a circle crossing each curve once. It is itself nonseparating by intersection. These arguments include genus two.
+
+For two curves meeting once the pairing of their infinitesimal twist spaces is, on coefficients identified at the crossing, precisely the inner product times the local intersection sign. This follows by integrating the two collar forms of \S{}3.1, with collars intersecting in a single box. Hence at our generic point the pairing between the Cartans of the two curves is nondegenerate, and each \(B_{a,i}\) is injective. For any two nonzero vectors for one curve a partner curve meeting it once supplies a vector pairing nontrivially with both, since two proper hyperplanes cannot exhaust the partner space. Consecutive curves in the connected graph also have vectors pairing nontrivially. Thus the graph of all nonzero generating vectors in (13), joined by nonzero symplectic pairing, is connected in each simple block.
+
+Composition along a path from \(w\) to \(w'\) gives a nonzero multiple of \(v\mapsto\omega(w',v)w\). The vectors span \(V_i\) by Proposition 4.2. Since \(\omega\) is nondegenerate there, the resulting operators span \(\operatorname{End}(V_i)\), separately for each \(i\). On subtracting the now available simple blocks from \(N_c\), one gets the rank-one homological operators on \(H\) tensored with the central identity. The same argument applies to them using the intersection-one graph and the curves in a symplectic basis. This proves (4) at almost every point. Openness follows from witnessing the dimension by finitely many independent products on regular curves.
+\end{proof}
+
+\subsection{Algebraic tests}
+
+On the locus of the first centralizer test the dimensions in (2) are fixed. To detect (4) it suffices to span a space of dimension
+\[
+        \mathbf{1}_{\dim\mathfrak z>0}(2g)^2
+                 +\sum_i\big((2g-2)\dim\mathfrak g_i\big)^2 . \tag{14}
+\]
+Products of length at most this number suffice by stabilization of spans. For any finite list, the required regularities and a nonzero rank minor are Zariski open tests in framed representation charts by \S{}3.2. Allow all finite lists and all minor charts. The union is covered by finitely many such opens by Noetherianity, applied on the fixed-rank cocycle charts before passage to the quotient. In particular failure of (4) there is semialgebraic. The test is intrinsic and invariant under the full mapping class group. The finiteness here is existential. It does not give a bound on curve complexity.
+
+\section{Necessity and finite cyclic tests}
+
+Ordinary density implies real Zariski density by continuity. We prove that real Zariski density implies the three tests of Theorem 1.1.
+
+Failure of the projected centralizer condition is semialgebraic. For example quantify over nonidentity centralizing elements in the compact adjoint group and project the resulting semialgebraic set. It is invariant and has measure zero by \S{}2.2. We use the following observation also for the other tests. A semialgebraic subset of \(X\) of measure zero has dimension less than \(\dim X\). Indeed, \(X\) is the closure of the top stratum \(X^{\mathrm{top}}\), whose complement \(X\setminus X^{\mathrm{top}}\) has strictly smaller dimension by the semialgebraic frontier inequality \(\dim(\overline M\setminus M)<\dim M\) (equivalently, the lower Huebschmann strata are lower-dimensional manifolds), so any full-dimensional semialgebraic subset of \(X\) meets \(X^{\mathrm{top}}\) in full dimension and therefore contains an open piece of \(X^{\mathrm{top}}\) by semialgebraic cell decomposition. Thus an invariant such subset cannot contain our orbit. The same reasoning gives the algebra test by Proposition 6.1 and \S{}6.3. If the abelian quotient image is not dense then a nontrivial character of \(A\) is trivial on it. Triviality of this character on all generator images gives a proper invariant algebraic constraint, since the abelian quotient is free to vary. One may include a torus embedding among the invariant coordinates and express the character by an integral Laurent monomial.
+
+\begin{stmt}{Lemma 7.1}
+Fix a field \(K\subset\mathbb C\) finitely generated over \(\mathbb Q\) containing the entries of the generator images in the chosen unitary representation, including the adjoint blocks. There is a single positive integer \(M\) such that for every simple \(c\) and every \(i\),
+\[
+    \{T_c^n x_i:n\in\mathbb Z\}\text{ is finite}
+                      \quad\Longleftrightarrow\quad T_c^M x_i=x_i. \tag{15}
+\]
+\end{stmt}
+
+\begin{proof}
+Choose a transcendence basis of \(K\) and let \(d\) be the degree over the resulting rational function field over \(\mathbb Q\). Let \(n\) bound the relevant matrix sizes. A splitting field over \(K\) of any one holonomy polynomial has degree at most \(n!\). Thus any root of unity in that field has degree at most \(d\,n!\) over \(\mathbb Q\), since adjoining the independent variables does not change its degree. Take \(M\) divisible by every integer whose Euler totient is at most \(d\,n!\).
+
+Diagonalize a holonomy in a unitary embedding of the projected group. Let \(C\) be the closure of its cyclic subgroup in the diagonal torus. Every integer character trivial on \(C^\circ\) takes a root-of-unity value on the holonomy, a monomial in its eigenvalues. By the choice of \(M\) the \(M\)th power belongs to \(C^\circ\), since such characters separate cosets of this connected subtorus. The entire \(C\) acts by insertions at the given gluing, and its evaluation on the character is continuous. If the discrete orbit is finite, the image of the connected component is a point, giving the forward implication. The converse is immediate.
+\end{proof}
+
+For a fixed factor and \(M\), simultaneous fixation by all the \(T_c^M\) for nonseparating simple \(c\) is algebraic in invariant coordinates, hence is tested by a finite sublist. Indeed pull the character equations on the projected group back using the adjoint blocks and finite invariant generators. The common fixed locus is invariant under the full mapping class group because the set of curves is invariant. It has volume zero. For almost every character a fixed nonseparating \(c\) generates a full torus by \S{}2.2, and the complementary handle has dense projection to \(J_i\). Some infinitesimal twist in this factor is nonzero, since a cocycle zero on the cut surface could be a coboundary only with primitive centralizing that handle, hence zero, while the stable letter detects a nonzero insertion. Thus powers of the twist, even with exponent restricted to multiples of \(M\), do not fix the projected character. This proves necessity of the final test.
+
+For fixed \(K\) this argument reduces the motion tests to finitely many algebraic conditions. Even the torus density condition has the ordinary character formulation involving only the generator tuple. We leave it as a multiplicative independence condition, without claiming that every test is an open condition.
+
+\section{Compact averages of twist powers}
+
+\subsection{Kernels}
+
+For each nonseparating \(c\) there is a Borel probability kernel on \(X\) defined by
+\[
+ K_c(y,-)=\lim_{N\to\infty}\frac1N
+                 \sum_{j=0}^{N-1}\delta_{T_c^{j m_c}y}. \tag{16}
+\]
+The limit is weak. In any gluing frame it is the pushforward of Haar probability on the closure of the cyclic group generated by the \(m_c\)th power of the holonomy. Indeed, on this compact abelian group the averages converge on characters by geometric summation and hence on continuous functions by uniform approximation. Torus coordinates for the entire gluing group are unnecessary. The cyclic group is central in the centralizer and its closure remains so. Measurability follows by taking limits against continuous functions. The kernel preserves any probability invariant under the indicated power and is supported in the corresponding orbit closure. We write \(L_c(y)\) for the Lie algebra of this compact cyclic closure. It is the same for every positive power since passage to the power subgroup has finite index in the closure.
+
+\begin{stmt}{Lemma 8.1}
+The probability \(\mu\) is ergodic for \(\Lambda\).
+\end{stmt}
+
+\begin{proof}
+Let \(E\) be an invariant measurable set modulo null sets and \(\nu=\mathbf 1_E\mu\). For each \(c\), \(\nu\) is invariant under \(T_c^{m_c}\) and thus under the kernel (16) by bounded convergence. Almost everywhere in volume the cyclic closure is connected by \S{}2.2. There the kernel agrees with the average for exponent one, which is invariant under the single twist, by the limit formula. This proves that \(\nu\) is invariant under every nonseparating twist. By generation and \cite[{Corollary (0.2)}]{PX}, \(\mu(E)\) is zero or one.
+\end{proof}
+
+\subsection{Families on which the tests persist}
+
+Let \(\mathcal P\) denote the locus passing condition 3 of Theorem 1.1. It is invariant and Borel, by \S{}6.3, the countable torus character conditions and the countably many fixed-point tests. By Lemma 8.1 and full support, almost every point has dense orbit. Necessity therefore gives \(\mu(\mathcal P)=1\).
+
+We need a persistence observation about real analytic maps from connected open boxes to the top stratum. If one parameter maps to \(\mathcal P\), after shrinking about it almost every parameter still does. First, the projected trivial-centralizer conditions are open by the compact free action on the relevant representation tuples. The algebra condition is open by finite rank witnesses. Next take, in each simple projection, a twist witnessing infinite orbit at the chosen point. For each positive integer the equality of its iterate to the projected character is given by analytic equations using the invariant coordinates, and at least one equation fails at the chosen point. The exceptional parameters are therefore null, even after taking the countable union. The torus density test is handled by the same argument on its characters. This proves the observation, also for the zero dimensional box.
+
+\subsection{Cyclic Lie algebras along analytic disks}
+
+Fix a connected small real analytic embedded disk \(D\) in the top stratum, with analytic lifts, and a curve \(c\). We describe \(L_c\) along this disk, using almost everywhere with respect to its own smooth measure.
+
+On a conull relatively open subset of \(D\) the dimension of the Lie centralizer of the holonomy is minimal along the disk, by the analytic rank test on \(1-\operatorname{Ad}\rho(c)\). We may use countably many connected coordinate patches within that subset. In each, after a varying analytic conjugation, the holonomy \(a(y)\) lies in a fixed maximal torus and its fixed Lie space is constant. To see this also for singular holonomies, at the initial element \(a_*\) write \(\mathfrak k=\ker(1-\operatorname{Ad}a_*)\). The map
+\[
+        (U,V)\longmapsto
+          \exp(U)\,a_*\exp(V)\exp(-U),\qquad
+         U\in\mathfrak k^\perp,\quad V\in\mathfrak k
+\]
+has invertible differential at zero. In these coordinates the middle element preserves both summands in the adjoint action and has no fixed vectors on \(\mathfrak k^\perp\) nearby. Constancy of dimension along the patch forces it to fix \(\mathfrak k\) pointwise. Thus \(V\) belongs to the center of \(\mathfrak k\), by the local logarithm. One maximal torus containing \(a_*\) suffices throughout.
+
+For each torus character \(\chi\) and each root of unity \(\zeta\), the equation \(\chi(a(y))=\zeta\) either persists identically or holds on a null set. Discarding the countable union of the latter sets, the connected cyclic closure is a fixed subtorus \(T_0\) in these coordinates. Indeed it is the common kernel of the characters taking torsion values. Even the closure of the cyclic group generated by \(a(y)^{m_c}\) is constant there, by the character equations with value one on this power. Its Haar probability gives a fixed positive mass to \(T_0\).
+
+In this conjugated frame the logarithmic derivative of \(a(y)\) is \(P_c u(c)\) for \(u\in T_y D\). The derivative \(\dot a a^{-1}\) lies in the center of \(\mathfrak k\) inside the fixed Cartan \(\mathfrak t\subseteq\mathfrak k\) (so \(P_c(\dot a a^{-1})=\dot a a^{-1}\)), and the derivative of the conjugator contributes a vector in \(\operatorname{im}(1-\operatorname{Ad}\rho(c))\), which \(P_c\) kills. Differentiating the persistent relations therefore gives
+\[
+                        E_c(T_yD)\subseteq L_c(y) \tag{17}
+\]
+almost everywhere on \(D\). These assertions concern relations identically satisfied on a parameter patch. No continuity of the cyclic closure at an exceptional parameter is required.
+
+\section{From an individual character to a set of positive volume}
+
+\begin{stmt}{Proposition 9.1}
+For every \(x\in\mathcal P\) there is a finite sequence of kernels (16) for which the resulting distribution from \(x\) has a nonzero absolutely continuous part with respect to \(\mu\).
+\end{stmt}
+
+\begin{proof}
+Call a small analytic embedded disk in the top stratum available if it contains a point of \(\mathcal P\) and the distribution of some such finite sequence dominates a positive constant times Lebesgue measure in disk coordinates. An open box with compact closure in a coordinate patch is enough. A single point counts with its unit mass. Thus \(x\) is available for the empty sequence. Choose a disk of maximal available dimension, shrinking about a passing point so that the persistence observation holds. Denote it by \(D\), and the distribution by \(\eta\).
+
+We claim that for every nonseparating simple \(c\),
+\[
+                          B_c L_c(y)\subseteq T_yD \tag{18}
+\]
+almost everywhere on the disk. On a patch of \S{}8.3 the kernel contains with a fixed positive weight the average over the fixed subtorus \(T_0\), in the analytic frame there, for almost every parameter. Write \(F(y,t)\) for the gluing map on this subtorus. Near \(t=1\) it is analytic into the top stratum, and its differential at \((y,1)\) has image \(T_yD+B_c\operatorname{Lie}T_0\) in this frame. This includes the disk directions because \(F(y,1)=y\).
+
+If (18) failed on a set of positive measure, we could choose a point \(y\) there satisfying all the generic patch assertions and belonging to \(\mathcal P\). The rank at \((y,1)\) would exceed \(\dim D\). Take a small connected parameter box there, such that the rank is still greater than \(\dim D\). By persistence almost every source point passes the tests on its image, since the central point does. Inside the box take a point of maximum rank whose image passes, possible since the maximum rank locus is open. Shrink again to a constant-rank chart. On this chart \(\eta K_c\) dominates a positive multiple of the pushforward of smooth product measure, by the lower bound on \(\eta\), the Haar weight and Fubini. In local constant-rank coordinates take a smaller product box. Integrating over the nonempty box in the fiber coordinates gives a positive lower bound for smooth measure on a larger-dimensional embedded image disk containing the chosen passing point. This contradicts maximality. Thus (18) holds.
+
+Choose one \(y\in D\) passing the tests and satisfying (17) and (18) simultaneously for all nonseparating simple curves. This uses countability. Write \(W=T_yD\). Equations (17)--(18) imply \(N_c W\subseteq W\) for every regular \(c\). By (4), \(W\) contains each simple summand to which its projection is nonzero. Its central part is \(H\otimes Z_0\) for some subspace \(Z_0\subseteq\mathfrak z\), by applying matrix units on \(H\).
+
+In fact all simple projections are nonzero. Take the curve witnessing the infinite cyclic motion in one factor. The compact cyclic closure of the powered holonomy maps onto the corresponding powered closure in the factor and hence onto its Lie algebra under differentiation. Twist motion in this factor has nonzero differential in some such direction. To justify this last implication, hold the cut representation fixed. The compact cyclic closure centralizes the holonomy and is central in the centralizer of the original holonomy. The elements giving the original character form a closed subgroup. Indeed a conjugator giving equality centralizes the cut representation, hence commutes with the gluing parameters, so the equalities compose. More generally two parameters give equal characters exactly when they differ by this subgroup. Infinitesimally, a zero twist class is a coboundary whose primitive centralizes the cut representation. Exponentiating that primitive gives equality along the one-parameter group, as detailed below. Thus if all directions were ineffective the identity component would act trivially and the orbit would be finite. Equation (18) gives the required nonzero projection.
+
+For the infinitesimal verification, take the stable letter with holonomy \(b\) so the twisted value is \(b\exp(tX_0)\). If this derivative is conjugation by \(Y\) fixing the cut group, then \(X_0=\operatorname{Ad}(b^{-1})Y-Y\). The element \(Y\) commutes with \(X_0\) because it centralizes the cut holonomy and \(X_0\) belongs to the Lie algebra of the cyclic closure. Hence \(\operatorname{Ad}(b^{-1})Y\) and \(Y\) commute. We obtain \(b^{-1}\exp(tY)b\exp(-tY)=\exp(tX_0)\) as required. The same argument applies in every projected group.
+
+Finally identify the center Lie algebra with that of \(A\). Choose simple curves in a symplectic homology basis. For each such curve, projection of (18) gives the tensor of its nonzero Poincar\'e dual with every Lie direction of the corresponding unpowered cyclic closure \(\overline{\langle\rho_{y,A}(c)\rangle}\) in \(A\) (which shares the same Lie algebra as the powered closure by \S{}8.1). Thus those Lie directions belong to \(Z_0\). The product of these finitely many unpowered cyclic closures is a compact subgroup of \(A\) containing the dense image \(\rho_{y,A}(\pi)\) by the first test (equivalently, the product of the powered closures has finite index in the connected torus \(A\) and hence equals \(A\)). It is all of \(A\), so their Lie spaces span the full central Lie algebra. Consequently \(W=V\). The available disk is open in the top stratum and the smooth density bound proves the proposition.
+\end{proof}
+
+\subsection{Completion of the proofs}
+
+Suppose \(x\in\mathcal P\). The closed set \(\overline{\Lambda x}\) is preserved by the powers in (1). Every iterated distribution from \(x\) is supported there, by (16). By Proposition 9.1 the closed set has positive volume. Lemma 8.1 and full support imply that it equals \(X\). Together with \S{}7 this proves Theorem 1.1.
+
+To prove uniqueness in Theorem 1.2, extend any invariant probability on \(\mathcal P\) by zero to \(X\). Its Lebesgue decomposition relative to \(\mu\) is invariant by uniqueness, since \(\mu\) is invariant. The absolutely continuous part is a constant multiple of \(\mu\) by ergodicity. If the singular part is nonzero, normalize it to an invariant probability \(\nu\) and take a \(\mu\)-null Borel set \(Z\) of full \(\nu\)-measure. For each finite kernel word \(K\), invariance gives
+\[
+                      \int K(y,Z)\,d\nu(y)=1.
+\]
+There are only countably many such words. At some \(y\in\mathcal P\) every one of them must therefore give \(Z\) probability one, contrary to Proposition 9.1. This proves uniqueness.
+
+For an ergodic invariant probability, almost every orbit is dense in its support. Indeed take a countable base and saturate each basic open set of positive measure. Each saturation has full measure. If the support is real Zariski dense, almost every orbit is therefore real Zariski dense since polynomial functions are continuous. Theorem 1.1 and uniqueness force the probability to equal \(\mu\). Otherwise its support lies in a proper real polynomial zero set relative to \(X\). This proves Theorem 1.2. \qed
+
+\section{A dense image with a proper orbit closure}
+
+We give a counterexample to replacing orbit density by density of the image in \(G\). Use the genus-two surface as a double cover of the sphere branched at six points. Its group identifies with the even subgroup of
+\[
+  \Delta=\langle q_1,\ldots,q_6\mid q_j^2=1,\ q_1\cdots q_6=1\rangle,
+\]
+where each generator is odd. Indeed, take the index-two covering of the punctured sphere obtained by sending each peripheral loop to the nonidentity element of the group of order two. Filling the punctures upstairs kills exactly the lifts of the squares, giving this presentation of the extension. The Euler characteristic after filling is \(4-6=-2\). The deck transformation acts on the even subgroup up to inner automorphism by conjugation by an odd element. It is the hyperelliptic involution and is central in the mapping class group \cite[{\S{}3.4, discussion of the center}]{FM}. Its action on first homology is minus the identity, since the invariant rational first cohomology is that of the quotient sphere, as seen by averaging on an equivariant triangulation.
+
+For a unit vector \(v\in\mathbb C^3\) put \(s(v)=2vv^*-I\). It lies in \(\mathrm{SU}(3)\), with eigenvalues \(1,-1,-1\). Send the six generators, in order, to
+\[
+                 s_1,s_1,s_2,s_2,s_3,s_3,\qquad s_j=s(v_j).
+\]
+The relations hold. Take \(v_1,v_2\) in a real coordinate plane making an angle whose ratio to \(\pi\) is irrational. Their two involutions restrict to reflections in this plane and both negate the third coordinate. Hence \(s_1s_2\) generates a dense subgroup of a circle. In an orthonormal eigenbasis a generator of its Lie algebra is \(X_0=i\operatorname{diag}(1,-1,0)\). In this basis put
+\[
+              v_3=(1/\sqrt 2,1/2,1/2)^{\mathsf t}.
+\]
+Since the even subgroup is normal, the Lie algebra \(\mathfrak h\) of the closure of its image contains both \(X_0\) and \(Y=s_3 X_0 s_3^{-1}\). More explicitly, with \(v_3=(a,b,c)^{\mathsf t}\) and \(D=\operatorname{diag}(1,-1,0)\),
+\[
+       Y/i=D-2(v_3v_3^*D+Dv_3v_3^*)+4(a^2-b^2)v_3v_3^*.
+\]
+As \(4(a^2-b^2)=1\), the entries are
+\[
+    Y_{12}=\frac{i}{2\sqrt 2},\qquad
+    Y_{13}=-\frac{i}{2\sqrt 2},\qquad
+    Y_{23}=\frac{3i}{4}. \tag{19}
+\]
+
+On the diagonal subspace, the real \(12\) root plane and the off-block column space, \((\operatorname{ad}X_0)^2\) has eigenvalues \(0,-4,-1\) respectively. Polynomial interpolation therefore puts both the nonzero \(12\) component and the nonzero off-block component of \(Y\) in \(\mathfrak h\). The \(12\) component with its bracket with \(X_0\) spans that root plane and gives the full upper \(\mathfrak{su}(2)\) together with \(X_0\). The off-block matrices have the form
+\[
+                 U(z)=\begin{pmatrix}0_{2\times2}&z\\-z^*&0\end{pmatrix},
+                     \qquad z\in\mathbb C^2 .
+\]
+The upper \(\mathrm{SU}(2)\) acts transitively on each sphere in the column space. The Lie algebra \(\mathfrak h\) is invariant under its adjoint action by exponentiation, so contains every \(U(z)\). Taking the bracket of \(U(e_1)\) and \(U(i e_1)\) yields \(2i\operatorname{diag}(1,0,-1)\). Thus \(\mathfrak h=\mathfrak{su}(3)\) and the even subgroup has dense image by connectedness.
+
+Its character is fixed by the deck transformation because the representation extends to \(\Delta\). Centrality makes the entire mapping class orbit lie in the closed fixed set. This set is proper. Send one homology generator to an element with eigenvalues \(e^{it},e^{it},e^{-2it}\) for \(t/\pi\) irrational and all other generators to the identity. Inversion changes its conjugacy class. The character space for \(\mathrm{SU}(3)\) is connected by \cite[{Appendix A}]{PX}. This proves the claimed failure in a single component. In terms of Theorem 1.1, it is the algebra test (4) that fails: because the hyperelliptic involution \(\iota\) fixes every simple closed curve up to isotopy and \(N_c\) is invariant under orientation reversal, the derivative \(d\iota\) commutes with every \(N_c\), while acting nontrivially on \(V\) (splitting \(V\) into \(8\)-dimensional \(+1\) and \(-1\) eigenspaces) and forcing the twist algebra into a proper block subalgebra of \(\operatorname{End}(V)\). By contrast, for \(\mathrm{SU}(2)\) every element is conjugate to its inverse, so \(\iota\) acts trivially on the character variety and no such obstruction arises.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+
+\section*{References}
+
+\raggedright
+
+{\footnotesize For {[}H{]} and {[}GQ{]} we cite the author's numbering.\par}
+
+\renewcommand{\bibgroupname}{Proof sources}
+\begin{thebibliography}{PSW}
+
+\bibitem[FM]{FM} B. Farb and D. Margalit, \emph{A Primer on Mapping Class Groups}, Princeton University Press, 2012. In particular \S{}\S{}1.3.2, 1.3.3 and 3.4, Lemma 4.5 and Theorems 4.4, 4.11 and 4.14.
+
+\bibitem[G]{G} W. M. Goldman, The symplectic nature of fundamental groups of surfaces, \emph{Advances in Mathematics} \textbf{54} (1984), 200--225.
+
+\bibitem[GT]{GT} W. M. Goldman, Invariant functions on Lie groups and Hamiltonian flows of surface group representations, \emph{Inventiones Mathematicae} \textbf{85} (1986), 263--302.
+
+\bibitem[Go]{Go} M. Got\^o, A theorem on compact semi-simple groups, \emph{Journal of the Mathematical Society of Japan} \textbf{1}, no. 3 (1949), 270--272.
+
+\bibitem[H]{H} J. Huebschmann, The singularities of Yang--Mills connections for bundles on a surface. II. The stratification, \emph{Math. Z.} \textbf{221} (1996), no. 1, 83--92. DOI 10.1007/BF02622101. Author version dg-ga/9411007v1.
+
+\bibitem[HP]{HP} J. Huebschmann, Poisson structures on certain moduli spaces for bundles on a surface, \emph{Annales de l'Institut Fourier} \textbf{45} (1995), 65--91.
+
+\bibitem[PX]{PX} D. Pickrell and E. Z. Xia, Ergodicity of mapping class group actions on representation varieties, I. Closed surfaces, \emph{Commentarii Mathematici Helvetici} \textbf{77} (2002), 339--362.
+
+\end{thebibliography}
+
+\renewcommand{\bibgroupname}{Problem and historical context}
+\begin{thebibliography}{PSW}
+
+\bibitem[BF]{BF} Y. Bouilly and G. Faraco, Modular orbits on the representation spaces of compact abelian Lie groups, \emph{Groups, Geometry, and Dynamics} \textbf{17} (2023), 719--749.
+
+\bibitem[GQ]{GQ} W. M. Goldman, Mapping class group dynamics on surface group representations, author version math/0509114v3, \S{}2.5, Problem 2.7.
+
+\end{thebibliography}
+
+\end{document}

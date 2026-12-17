@@ -1,0 +1,32 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "GoldmanDenseOrbits",
+  "definition_names": [],
+  "theorem_names": [
+    "GoldmanDenseOrbits.lem81_deduction",
+    "GoldmanDenseOrbits.thm11_deduction",
+    "GoldmanDenseOrbits.thm12_unique_deduction",
+    "GoldmanDenseOrbits.thm12_dichotomy_deduction",
+    "GoldmanDenseOrbits.sec1_finite_index_pow",
+    "GoldmanDenseOrbits.lem51_root_squares_span",
+    "GoldmanDenseOrbits.sec62_rankOne_generate",
+    "GoldmanDenseOrbits.lem71_uniform_exponent",
+    "GoldmanDenseOrbits.sec10_s_mem_SU3",
+    "GoldmanDenseOrbits.sec10_relations",
+    "GoldmanDenseOrbits.sec10_s1s2_circle",
+    "GoldmanDenseOrbits.sec10_circle_dense",
+    "GoldmanDenseOrbits.sec10_Y_formula",
+    "GoldmanDenseOrbits.sec10_Y_entries",
+    "GoldmanDenseOrbits.sec10_adX0_sq",
+    "GoldmanDenseOrbits.sec10_bracket_U",
+    "GoldmanDenseOrbits.sec10_lieSpan_su3",
+    "GoldmanDenseOrbits.sec10_dense_even",
+    "GoldmanDenseOrbits.sec10_inverse_not_conj"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
