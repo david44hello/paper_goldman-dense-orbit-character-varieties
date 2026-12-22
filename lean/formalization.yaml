@@ -1,0 +1,188 @@
+version: v0.4
+project:
+  name: Goldman's dense orbit problem for compact connected Lie groups
+  description: 'Three compared theorems state the main results of the paper: the criterion for a mapping
+    class group orbit to be dense in its component of the character space (Theorem 1.1), the uniqueness,
+    on each component, of the invariant probability on the characters with dense orbit (Theorem 1.2),
+    and a representation in SU(3) with dense image whose orbit is not dense in its component (Section
+    10). The two theorems hold for every genus at least two, every closed connected subgroup G of
+    a unitary group, and every group of mapping classes containing a positive power of each nonseparating
+    Dehn twist. They take six cited results as hypotheses, and the symplectic volume as a measure
+    with its defining property. The example takes one of the six. No numbered result of the paper
+    is assumed. The remark at the end of Section 10, that the algebra test fails for this representation,
+    is not formalized. How Section 2.2 of the paper reads two of the sources is part of the hypotheses
+    and is explained in WHAT_TO_READ.md.'
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.GT
+  - math.DS
+  msc2020:
+  - 57K20
+  - 37A15
+  - 53D30
+  - 22E15
+sources:
+- title: Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.25323499
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25323499
+  relationship: formalizes
+  note: 'Preprint, December 17, 2026. This is the concept DOI for all versions (version 1: doi:10.5281/zenodo.25323500).
+    The Lean files follow version 1 and prove Theorem 1.1, Theorem 1.2 and the SU(3) example of Section
+    10.'
+- title: A Primer on Mapping Class Groups
+  authors:
+  - B. Farb
+  - D. Margalit
+  id: 10.1515/9781400839049
+  type: book
+  location: https://doi.org/10.1515/9781400839049
+  relationship: other
+  note: Princeton University Press, 2012. Theorem 4.13 with Theorem 8.1 is the source of hypothesis
+    LickorishGenerate.
+- title: Ergodicity of mapping class group actions on representation varieties, I. Closed surfaces
+  authors:
+  - D. Pickrell
+  - E. Z. Xia
+  id: 10.1007/s00014-002-8343-1
+  type: paper
+  location: https://doi.org/10.1007/s00014-002-8343-1
+  relationship: other
+  note: Comment. Math. Helv. 77 (2002), 339-362. Corollary (0.2) is the source of hypothesis ErgodicFact,
+    Proposition (A.3) of hypothesis ComponentsFact.
+- title: A theorem on compact semi-simple groups
+  authors:
+  - M. Gotô
+  id: 10.2969/jmsj/00130270
+  type: paper
+  location: https://doi.org/10.2969/jmsj/00130270
+  relationship: other
+  note: J. Math. Soc. Japan 1 (1949), 270-272. The theorem that every element of a compact semisimple
+    group is a commutator, used in hypothesis ComponentsFact.
+- title: The singularities of Yang-Mills connections for bundles on a surface. II. The stratification
+  authors:
+  - J. Huebschmann
+  id: 10.1007/BF02622101
+  type: paper
+  location: https://doi.org/10.1007/BF02622101
+  relationship: other
+  note: Math. Z. 221 (1996), 83-92; author version dg-ga/9411007v1. Theorems 1.4(2) and 2.3 and Lemma
+    2.4 are the source of hypothesis TopStratumFact, Theorem 1.7 of hypothesis FiniteVolumeFact, Theorem
+    1.2 of the symplectic structure behind the volume.
+- title: Poisson structures on certain moduli spaces for bundles on a surface
+  authors:
+  - J. Huebschmann
+  id: 10.5802/aif.1448
+  type: paper
+  location: https://doi.org/10.5802/aif.1448
+  relationship: other
+  note: Ann. Inst. Fourier 45 (1995), 65-91. Theorem 4.1 gives the symplectic structure on the strata,
+    used in hypothesis FiniteVolumeFact.
+- title: The symplectic nature of fundamental groups of surfaces
+  authors:
+  - W. M. Goldman
+  id: 10.1016/0001-8708(84)90040-9
+  type: paper
+  location: https://doi.org/10.1016/0001-8708(84)90040-9
+  relationship: other
+  note: Adv. Math. 54 (1984), 200-225. Theorem 1.7 with the word formula of 3.8 to 3.10 is the source
+    of hypothesis NondegenerateFact.
+- title: Modular orbits on the representation spaces of compact abelian Lie groups
+  authors:
+  - Y. Bouilly
+  - G. Faraco
+  id: 10.4171/GGD/716
+  type: paper
+  location: https://doi.org/10.4171/GGD/716
+  relationship: other
+  note: Groups Geom. Dyn. 17 (2023), 719-749. Earlier work on dense orbits for compact abelian groups.
+    It is background and not the source of a hypothesis.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  lean_toolchain: lean-toolchain
+  verification_script: scripts/check.sh
+summary:
+  title: Goldman's dense orbit problem for compact connected Lie groups
+  abstract: Machine-checked proofs in Lean 4 of the criterion for dense mapping class group orbits
+    on the character space of a closed surface group of genus at least two in a compact connected
+    Lie group, of the uniqueness,
+    on each component, of the invariant probability on the locus of dense orbits, and of an example
+    in SU(3) with dense image and a proper orbit closure. The two theorems are proved from six cited
+    results on mapping class groups and on the symplectic geometry of the character space, and from
+    a given symplectic volume. The example uses one of the six.
+status:
+  completeness: conditional
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+  scope: 'The three compared theorems are the main results of the paper. Modeling choices: (1) G is
+    a closed connected subgroup of U(n). (2) The surface is represented by its fundamental group with
+    the standard presentation, and mapping classes by automorphisms of the free group that send the
+    relator to a conjugate. (3) The nonseparating simple closed curves are the images of the first
+    generator under mapping classes. (4) The symplectic volume is a measure given by its density in
+    analytic charts of the top stratum; its existence is cited. (5) Real Zariski density is stated
+    with conjugation-invariant real polynomials in the matrix coordinates. WHAT_TO_READ.md lists the
+    six hypotheses with their sources.'
+automation:
+  methods:
+  - method: agent
+    models: []
+    tool_setup: Written with the help of AI.
+fidelity:
+  divergences: 'The compared statements match the main results of the paper under the models listed
+    in scope. Some proofs differ from the printed ones, among them: Proposition 4.2 is proved with
+    a rank lemma for analytic algebraic functions and without semialgebraic geometry; general position
+    is described by fixed vectors in tensor powers; Proposition 9.1 uses analytic families of maximal
+    rank and no disks.'
+review:
+  status: agent-reviewed
+  reviewers: []
+  notes: The statements were compared with the paper, and the proofs were checked with Lean's kernel
+    and lake comparator.
+alignment:
+  namespace: GoldmanDenseOrbits
+  statements:
+  - source: Theorem 1.1 (density of the orbit, real Zariski density and the four tests are equivalent),
+      for genus g >= 2 and a closed connected G in U(n), proved given LickorishGenerate, ComponentsFact, TopStratumFact, NondegenerateFact, FiniteVolumeFact,
+      ErgodicFact and a measure with IsSymplecticVolume.
+    lean: GoldmanDenseOrbits.thm_1_1
+    module: RegistryChallenge
+    status: proved
+  - source: Theorem 1.2 (on a component, the normalized volume is the unique invariant probability
+      on the dense orbit locus, and all other ergodic ones lie in proper algebraic subsets),
+      for genus g >= 2 and a closed connected G in U(n), proved given LickorishGenerate, ComponentsFact, TopStratumFact, NondegenerateFact, FiniteVolumeFact,
+      ErgodicFact and a measure with IsSymplecticVolume.
+    lean: GoldmanDenseOrbits.thm_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: Example of Section 10 (a representation in SU(3) with dense image whose orbit is not dense
+      in its component), proved given LickorishGenerate 2.
+    lean: GoldmanDenseOrbits.sec10_dense_image_orbit_not_dense
+    module: RegistryChallenge
+    status: proved
