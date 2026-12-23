@@ -11,7 +11,7 @@ Timestamp Status at a Glance
 - Proof Package Generated: 2026-12-23 01:03:46 UTC
 - Manifest (SHA256SUMS.txt) SHA-256: f14b0ed40fbcc172f855a1076c8b3b291cdfcea57eea59272c48b063fa43912d
 - RFC 3161 Trusted Timestamp (Instant UTC): VERIFIED — 2026-12-23 01:03:40 UTC (signed by DigiCert, serial 0x67DBFB7BD0E589402385647A81D001B9; verified locally with OpenSSL against system CA root bundle)
-- OpenTimestamps (Bitcoin Blockchain): Pending Bitcoin confirmation — submitted 2026-12-23 01:03 UTC (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- OpenTimestamps (Bitcoin Blockchain): Confirmed in Bitcoin block #981260 at 2026-12-23 02:16:05 UTC (block hash 00000000000000000000e0d7807078bbddbc551c1b5f9ab4f5cfcb76d1c66d15; cryptographically verified merkle root)
 
 Certified Files & Exact SHA-256 Fingerprints
 --------------------------------------------
@@ -24,8 +24,8 @@ Cryptographic Proof Files in This Folder
 ----------------------------------------
 - RFC 3161 (.tsr): SHA256SUMS.txt.tsr certifies SHA256SUMS.txt (SHA-256 f14b0ed40fbcc172f855a1076c8b3b291cdfcea57eea59272c48b063fa43912d) at 2026-12-23 01:03:40 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
 - RFC 3161 (.tsr): goldman_dense_orbit_character_varieties_v2.pdf.tsr certifies goldman_dense_orbit_character_varieties_v2.pdf (SHA-256 8ac1d9066ff8e0f7a6b3b3700719304d42a5fea6c96a67170640ac048812001b) at 2026-12-23 01:03:40 UTC via DigiCert (http://timestamp.digicert.com), status: VERIFIED.
-- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 f14b0ed40fbcc172f855a1076c8b3b291cdfcea57eea59272c48b063fa43912d) — Pending Bitcoin confirmation — submitted 2026-12-23 01:03 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
-- OpenTimestamps (.ots): goldman_dense_orbit_character_varieties_v2.pdf.ots certifies goldman_dense_orbit_character_varieties_v2.pdf (SHA-256 8ac1d9066ff8e0f7a6b3b3700719304d42a5fea6c96a67170640ac048812001b) — Pending Bitcoin confirmation — submitted 2026-12-23 01:03 UTC (calendars: https://alice.btc.calendar.opentimestamps.org, https://bob.btc.calendar.opentimestamps.org, https://btc.calendar.catallaxy.com, https://finney.calendar.eternitywall.com).
+- OpenTimestamps (.ots): SHA256SUMS.txt.ots certifies SHA256SUMS.txt (SHA-256 f14b0ed40fbcc172f855a1076c8b3b291cdfcea57eea59272c48b063fa43912d) — Confirmed in Bitcoin block #981260 at 2026-12-23 02:16:05 UTC (block 00000000000000000000e0d7807078bbddbc551c1b5f9ab4f5cfcb76d1c66d15).
+- OpenTimestamps (.ots): goldman_dense_orbit_character_varieties_v2.pdf.ots certifies goldman_dense_orbit_character_varieties_v2.pdf (SHA-256 8ac1d9066ff8e0f7a6b3b3700719304d42a5fea6c96a67170640ac048812001b) — Confirmed in Bitcoin block #981260 at 2026-12-23 02:16:05 UTC (block 00000000000000000000e0d7807078bbddbc551c1b5f9ab4f5cfcb76d1c66d15).
 
 Public Links & Third-Party Web Archives
 ---------------------------------------
