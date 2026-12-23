@@ -1,20 +1,12 @@
 cff-version: 1.2.0
-message: "If you use the Lean 4 companion in this repository, please cite the accompanying manuscript below."
-title: "Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group (Lean 4 Companion)"
-type: software
+message: "If you cite this preprint, please use the metadata below."
+title: "Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group"
+type: article
 authors:
   - family-names: "Goel"
     given-names: "Dave"
     orcid: "https://orcid.org/0009-0008-7568-1943"
-version: "1"
-date-released: "2026-12-17"
+version: "v2"
+date-released: "2026-12-23"
+doi: "10.5281/zenodo.25323499"
 repository-code: "https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties"
-license: "Apache-2.0"
-preferred-citation:
-  type: article
-  title: "Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group"
-  authors:
-    - family-names: "Goel"
-      given-names: "Dave"
-      orcid: "https://orcid.org/0009-0008-7568-1943"
-  year: 2026

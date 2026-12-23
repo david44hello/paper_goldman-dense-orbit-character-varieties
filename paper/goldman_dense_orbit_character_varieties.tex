@@ -3,6 +3,10 @@
 \usepackage[T1]{fontenc}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[margin=1in]{geometry}
+\usepackage{enumitem}
+\usepackage{xcolor,eso-pic,xurl}
+\definecolor{slatenavy}{HTML}{4A607A}
+\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 
 \hypersetup{
@@ -34,10 +38,11 @@
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
-\footnotesize First version: December 17, 2026. This version: December 17, 2026.
+\footnotesize $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.25323500}{December 17, 2026, 21:49 UTC}\footnotemark[1]\;\textperiodcentered\;\href{https://mathpreprints.org/CRZCF.ZATOZ}{mathpreprints.org/CRZCF.ZATOZ}
 \end{center}
 \vspace{0.5\baselineskip}
 
@@ -46,9 +51,14 @@ We give necessary and sufficient conditions for a mapping class group orbit to b
 
 Dense image alone does not suffice. We construct a dense representation of a genus-two surface group in SU(3) whose orbit lies in a proper fixed locus. On the locus of dense orbits in each component, normalized symplectic volume is the unique invariant Borel probability. Every other ergodic invariant probability is supported on a proper real algebraic subset.
 
-The results hold even for subgroups containing a positive power of each nonseparating Dehn twist. We prove a generation theorem for the tangent endomorphism algebra by taking limits along twisting sequences and separating roots on a maximal torus. This allows successive twist averages to produce a measure with a nonzero absolutely continuous part from every point satisfying the criterion. Key steps of the proof are verified in Lean.\footnotemark
+The results hold even for subgroups containing a positive power of each nonseparating Dehn twist. We prove a generation theorem for the tangent endomorphism algebra by taking limits along twisting sequences and separating roots on a maximal torus. This allows successive twist averages to produce a measure with a nonzero absolutely continuous part from every point satisfying the criterion.\footnotemark[2]
 \end{abstract}
-\footnotetext{We verify selected steps in Lean 4, checked with lake comparator using nanoda 0.4.32. For abstract group actions we prove the deduction of the ergodicity of the subgroup and of both main theorems from the paper's intermediate results. We also prove the root-system and linear-algebra steps behind the maximal twist algebra, the uniform exponent for roots of unity, and the computations of the $\mathrm{SU}(3)$ example, including that, for an irrational angle ratio, the image of the even subgroup is dense in $\mathrm{SU}(3)$. The character variety, the mapping class group and the symplectic volume are outside the formalization. Lean source: \url{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v1/lean}}
+\footnotetext[1]{Public chronology (UTC; \href{https://mathpreprints.org/CRZCF.ZATOZ}{mathpreprints.org/CRZCF.ZATOZ} and \href{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/main/timestamps}{timestamp proofs}):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]
+\item \textbf{2026-12-17, 21:49 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25323500}{doi:10.5281/zenodo.25323500} (latest \href{https://doi.org/10.5281/zenodo.25323499}{25323499}) \textperiodcentered{} \href{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v1}{GitHub v1}
+\item \textbf{2026-12-23, 01:03 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25548228}{doi:10.5281/zenodo.25548228} \textperiodcentered{} \href{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v2}{GitHub v2}
+\end{itemize}}
+\footnotetext[2]{Lean~4 source: \url{https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v2/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry: \url{https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000200&version=1}). All 3 checked main statements (Theorem~1.1, Theorem~1.2, and the $\mathrm{SU}(3)$ example of Section~10), for closed connected $G \le \mathrm{U}(n)$ with the trace inner product, are proved from six named results of the literature (Lickorish's twist-generation theorem~\cite[4.13, 8.1]{FM}, component structure~\cite[(A.3)]{PX} and~\cite{Go}, top-stratum stratification~\cite[1.4(2), 2.3, 2.4]{H}, nondegeneracy~\cite[1.7]{G}, finite symplectic volume~\cite[1.7]{H} and~\cite[4.1]{HP}, and ergodicity together with volume invariance~\cite[(0.2)]{PX}) and the existence of a symplectic volume measure passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Two short remarks of Section~2.2 on reading~\cite{H} in terms of connections lie outside Lean and are named in the guide; curves are given as words without proving in Lean that those substitutions are Dehn twists about Lickorish's curves; and the final remarks of Section~10 are not among the compared statements.}
 
 \section{Introduction}
 
@@ -491,7 +501,7 @@ The upper \(\mathrm{SU}(2)\) acts transitively on each sphere in the column spac
 Its character is fixed by the deck transformation because the representation extends to \(\Delta\). Centrality makes the entire mapping class orbit lie in the closed fixed set. This set is proper. Send one homology generator to an element with eigenvalues \(e^{it},e^{it},e^{-2it}\) for \(t/\pi\) irrational and all other generators to the identity. Inversion changes its conjugacy class. The character space for \(\mathrm{SU}(3)\) is connected by \cite[{Appendix A}]{PX}. This proves the claimed failure in a single component. In terms of Theorem 1.1, it is the algebra test (4) that fails: because the hyperelliptic involution \(\iota\) fixes every simple closed curve up to isotopy and \(N_c\) is invariant under orientation reversal, the derivative \(d\iota\) commutes with every \(N_c\), while acting nontrivially on \(V\) (splitting \(V\) into \(8\)-dimensional \(+1\) and \(-1\) eigenspaces) and forcing the twist algebra into a proper block subalgebra of \(\operatorname{End}(V)\). By contrast, for \(\mathrm{SU}(2)\) every element is conjugate to its inverse, so \(\iota\) acts trivially on the character variety and no such obstruction arises.
 
 \section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and/or steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini.
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
 
 \section*{References}
 

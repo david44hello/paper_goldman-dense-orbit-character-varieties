@@ -29,17 +29,11 @@ public import Mathlib.LinearAlgebra.Matrix.IsDiag
 public import Mathlib.RingTheory.Adjoin.Basic
 
 /-!
-# Paper statements for "Goldman's dense orbit problem for compact Lie group character varieties"
+# Steps of the proofs for abstract objects
 
-One declaration per formalized claim, named by the section of the paper and citing it.
-
-Theorems 1.1 and 1.2 concern the components of the character variety `Hom(π₁(S), G)/G` of a
-closed oriented surface `S` of genus at least two with values in a compact connected Lie group
-`G`, the action of subgroups of the mapping class group `Mod(S)` through Dehn twists, and the
-normalized symplectic volume. Their proofs also use the symplectic and stratification results of
-Goldman and Huebschmann, the ergodicity theorem of Pickrell and Xia, and the theory of mapping
-class groups. These objects and results are not formalized here, and Theorems 1.1 and 1.2 are not
-formalized as stated.
+Theorems 1.1 and 1.2 and the example of Section 10 are proved in `Main/Theorems.lean` and
+`Example/SU3.lean`. This file states single steps of the paper, named by the section, for abstract
+group actions, root systems, matrices and vector spaces.
 
 The declarations below are:
 * the deduction of Lemma 8.1 (ergodicity of `Λ`) from ergodicity of the full group, generation
@@ -179,7 +173,7 @@ theorem sec62_rankOne_generate {V : Type*} [AddCommGroup V] [Module ℝ V] [Fini
 
 /-! ## Lemma 7.1: a uniform exponent -/
 
-/-- Lemma 7.1, arithmetic step: for each bound `B`, finitely many `m` have `φ(m) ≤ B`, a
+/-- Lemma 7.1, arithmetic step: for each bound `B`, finitely many positive `m` have `φ(m) ≤ B`, a
 positive `M` divisible by all of them exists, and every such `M` kills every complex root of
 unity whose degree over `ℚ` is at most `B`. -/
 theorem lem71_uniform_exponent (B : ℕ) :
@@ -198,8 +192,8 @@ theorem sec10_s_mem_SU3 (v : Fin 3 → ℂ) (hv : star v ⬝ᵥ v = 1) :
       ∀ w, star v ⬝ᵥ w = 0 → sMat v *ᵥ w = -w :=
   sec10_s_mem_SU3_proof v hv
 
-/-- §10, "The relations hold": the images `s_1, s_1, s_2, s_2, s_3, s_3` of the six generators
-of `Δ` have product one. -/
+/-- §10, "The relations hold": for unit vectors `v_j`, the images `s_1, s_1, s_2, s_2, s_3, s_3` of the
+six generators of `Δ` have product one. -/
 theorem sec10_relations (v : Fin 3 → Fin 3 → ℂ) (hv : ∀ j, star (v j) ⬝ᵥ v j = 1) :
     sMat (v 0) * sMat (v 0) * sMat (v 1) * sMat (v 1) * sMat (v 2) * sMat (v 2) = 1 :=
   sec10_relations_proof v hv

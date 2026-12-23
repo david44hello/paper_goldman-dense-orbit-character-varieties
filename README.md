@@ -1,44 +1,48 @@
 # Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group
 
-**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Release:** `v1` (December 17, 2026)
+**Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))
+**Preprint (MathPreprints):** [https://mathpreprints.org/CRZCF.ZATOZ](https://mathpreprints.org/CRZCF.ZATOZ)
+**Zenodo (v2):** [https://doi.org/10.5281/zenodo.25548228](https://doi.org/10.5281/zenodo.25548228) (all versions: [https://doi.org/10.5281/zenodo.25323499](https://doi.org/10.5281/zenodo.25323499))
+**Palomar Registry:** [PALOMAR-2026-12-22-000200](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000200&version=1)
+**GitHub (v2):** [https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v2](https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v2)
 
-This repository contains the frozen manuscript (`v1`), public LaTeX source, and Lean 4 formalization companion (`lean/` and `comparator/`) for *Goldman's Dense Orbit Problem Solved for Every Compact Connected Lie Group*.
+## Abstract
 
-## Summary
+We give necessary and sufficient conditions for a mapping class group orbit to be dense in its component of the character variety of a closed oriented surface. The criterion holds for every genus at least two and every compact connected Lie group. Ordinary orbit density is equivalent to real Zariski density of the orbit. We also give a test at the representation itself using the algebra of infinitesimal twists, density in the abelian quotient and the motion of individual twists on the simple factors.
 
-We give necessary and sufficient conditions for a mapping class group orbit to be dense in its component of the character variety of a closed oriented surface. The criterion holds for every genus at least two and every compact connected Lie group. Ordinary orbit density is equivalent to real Zariski density of the orbit. We also give a test at the representation itself using the algebra of infinitesimal twists, density in the abelian quotient, and the motion of individual twists on the simple factors.
-
-Dense image alone does not suffice. We construct a dense representation of a genus-two surface group in `SU(3)` whose orbit lies in a proper fixed locus. On the locus of dense orbits in each component, normalized symplectic volume is the unique invariant Borel probability. Every other ergodic invariant probability is supported on a proper real algebraic subset.
+Dense image alone does not suffice. We construct a dense representation of a genus-two surface group in SU(3) whose orbit lies in a proper fixed locus. On the locus of dense orbits in each component, normalized symplectic volume is the unique invariant Borel probability. Every other ergodic invariant probability is supported on a proper real algebraic subset.
 
 The results hold even for subgroups containing a positive power of each nonseparating Dehn twist. We prove a generation theorem for the tangent endomorphism algebra by taking limits along twisting sequences and separating roots on a maximal torus. This allows successive twist averages to produce a measure with a nonzero absolutely continuous part from every point satisfying the criterion.
 
-## Repository Contents
+## Contents
 
-| Path | Description |
-| --- | --- |
-| `paper/goldman_dense_orbit_character_varieties_v1.pdf` | Frozen `v1` manuscript PDF (15 pages) |
-| `paper/goldman_dense_orbit_character_varieties.tex` | Public LaTeX source for `v1` |
-| `lean/` | Pure-Mathlib Lean 4 (`v4.35.0`) formalization (`GoldmanDenseOrbits`, `19` `PROVED` declarations across `20` `.lean` files, `0` custom axioms) |
-| `comparator/` | Sandboxed `lake comparator` challenge file (`Challenge.lean`), configuration (`comparator.json`), and verification guide (`nanoda 0.4.32`) |
-| `SHA256SUMS` | SHA-256 checksums for the manuscript, source, repository metadata, and frozen statement digest |
+- `paper/goldman_dense_orbit_character_varieties_v2.pdf`: compiled PDF (`15` pages, v2).
+- `paper/goldman_dense_orbit_character_varieties.tex`: standalone LaTeX source.
+- `lean/` and `comparator/`: Lean 4 formalization and `lake comparator` challenge configuration (`nanoda 0.4.32`).
+- `timestamps/`: cryptographic timestamp proofs (RFC 3161 + OpenTimestamps).
+- `CITATION.cff` and `SHA256SUMS`: citation metadata and file checksums.
 
-## Lean 4 Verification Scope
+## Lean 4 Verification
 
-- **Scope (`19` `PROVED` declarations, `0` custom axioms; character variety, mapping class group, and symplectic volume kept in paper):** We verify selected steps in Lean 4 (`v4.35.0`, Mathlib `v4.35.0`), checked with `lake comparator` using `nanoda 0.4.32`. For abstract group actions we prove the deduction of the ergodicity of the subgroup (Lemma 8.1) and of both main theorems (Section 9.1) from the paper's intermediate results. We also prove the root-system and linear-algebra steps behind the maximal twist algebra (Lemma 5.1 and Section 6.2), the uniform exponent for roots of unity (Lemma 7.1), and the computations of the genus-two `SU(3)` example (Section 10), including that for an irrational angle ratio the image of the even subgroup is dense in `SU(3)`. The character variety, the mapping class group, and the symplectic volume remain outside the formalization. See [`lean/README.md`](lean/README.md), [`lean/CLAIM_MAP.tsv`](lean/CLAIM_MAP.tsv), [`lean/WHAT_TO_READ.md`](lean/WHAT_TO_READ.md), and [`comparator/README.md`](comparator/README.md) for verification instructions and theorem-by-theorem mappings.
+Lean 4 source: https://github.com/david44hello/paper_goldman-dense-orbit-character-varieties/tree/v2/lean (checked with lake comparator using nanoda 0.4.32; Palomar entry: https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-22-000200&version=1). All 3 checked main statements (Theorem 1.1, Theorem 1.2, and the SU(3) example of Section 10), for closed connected G <= U(n) with the trace inner product, are proved from six named results of the literature (Lickorish's twist-generation theorem [FM, 4.13, 8.1], component structure [PX, (A.3)] and [Go], top-stratum stratification [H, 1.4(2), 2.3, 2.4], nondegeneracy [G, 1.7], finite symplectic volume [H, 1.7] and [HP, 4.1], and ergodicity together with volume invariance [PX, (0.2)]) and the existence of a symplectic volume measure passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Two short remarks of Section 2.2 on reading [H] in terms of connections lie outside Lean and are named in the guide; curves are given as words without proving in Lean that those substitutions are Dehn twists about Lickorish's curves; and the final remarks of Section 10 are not among the compared statements.
 
-## How to Verify
-
-From the repository root:
+## Build
 
 ```bash
-sha256sum -c lean/FROZEN_STATEMENTS_SHA256SUMS
-(cd lean && lake build && lake env lean PrintAxioms.lean)
+cd paper
+pdflatex -interaction=nonstopmode goldman_dense_orbit_character_varieties.tex
+pdflatex -interaction=nonstopmode goldman_dense_orbit_character_varieties.tex
+pdflatex -interaction=nonstopmode goldman_dense_orbit_character_varieties.tex
 ```
 
-For the sandboxed comparator check, see [`comparator/README.md`](comparator/README.md).
+<!-- TIMESTAMP_PROOFS_START -->
+<!-- TIMESTAMP_PROOFS_END -->
 
-## License
+## Acknowledgments
 
-- Manuscript (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- Lean 4 formalization companion, comparator configuration, and repository documentation (`lean/`, `comparator/`, and root documentation): Copyright (C) Dave Goel 2026–now. Licensed under the Apache License, Version 2.0; see [`LICENSE`](LICENSE) and [`LICENSE-APACHE`](LICENSE-APACHE).
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author stands behind every result in this paper and assumes full responsibility for its correctness.
+
+## Rights
+
+- Manuscript (`paper/`): All rights reserved. Copyright (C) 2026 Dave Goel.
+- Lean 4 formalization (`lean/`, `comparator/`): Licensed under the Apache License, Version 2.0 (see `LICENSE-APACHE`).

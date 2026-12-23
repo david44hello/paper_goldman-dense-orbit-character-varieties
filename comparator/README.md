@@ -1,6 +1,7 @@
 # Comparator configuration
 
-`Challenge.lean` states every result listed in `comparator.json`, with its proof left open. `lake comparator`
+`Challenge.lean` states the three main results, with all definitions behind them and with the proofs left open.
+It is the same file as `../lean/RegistryChallenge.lean`. `lake comparator`
 checks that the library `GoldmanDenseOrbits` proves each of these statements exactly, using only the axioms
 `propext`, `Classical.choice` and `Quot.sound`.
 

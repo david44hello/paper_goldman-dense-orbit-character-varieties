@@ -10,9 +10,9 @@ public import Mathlib.Analysis.SpecialFunctions.Exp
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 
 /-!
-# Definitions for "Goldman's dense orbit problem for compact Lie group character varieties"
+# Definitions for the statements in `Paper/Statements.lean`
 
-The named objects that the statements use.
+The named objects that these statements use.
 
 * `RealZariskiDense p S`: real Zariski density of a set `S` relative to a family of real test
   functions `p i` (the paper's real polynomials in invariant matrix coordinates, §1).
